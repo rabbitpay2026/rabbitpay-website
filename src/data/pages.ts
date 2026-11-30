@@ -13,10 +13,9 @@
  *
  * Only routes that exist and are meant to be indexed belong here. Deliberately
  * excluded: `/api/leads` (a POST endpoint), the 404 page, the `mailto:` links in
- * the footer, and `/blog`, which does not exist and renders in the nav as a
- * disabled "Coming soon" item.
+ * the footer.
  *
- * `/documentation` is excluded too, for a different reason. It is served from
+ * `/documentation` and `/blog` are excluded too, for a different reason. It is served from
  * this domain rather than linked away — `app/documentation` proxies the
  * Mintlify deployment — but the pages under it are authored and published
  * elsewhere, so this registry does not know their titles, descriptions or even
@@ -24,7 +23,9 @@
  * sitemap and give every page beneath it a `<title>` from this app instead of
  * its own. The documentation ships its own sitemap at
  * `/documentation/sitemap.xml`, which is proxied and address-translated like
- * everything else under that path, and llms.txt points crawlers at it.
+ * everything else under that path, and llms.txt points crawlers at it. The
+ * blog is the same kind of deployment (proxied by the `/blog` rewrite in
+ * `next.config.ts`) and ships `/blog/sitemap.xml`, which `app/robots.ts` lists.
  */
 
 export type PublicPage = {

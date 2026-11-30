@@ -24,10 +24,9 @@ export const MAIN_NAV: NavLink[] = [
  * The Resources dropdown, rendered between Pricing and Contact on desktop and as
  * a labelled group in the mobile menu. Same array drives both.
  *
- * Blog has no `href`: there is no RabbitPay blog today (`rabbitpay.ai/blog`
- * returns 404 and `blog.rabbitpay.ai` does not resolve), so it renders as a
- * disabled "Coming soon" row rather than pointing at a URL that does not exist.
- * Give it an `href` and drop `comingSoon` once a real destination ships.
+ * Blog, like Docs, is a Mintlify deployment served from this origin: the
+ * `/blog` rewrite in `next.config.ts` proxies it, so it is `proxied` for the
+ * same reason Docs is.
  */
 export const RESOURCES_NAV: ResourceLink[] = [
   {
@@ -53,8 +52,9 @@ export const RESOURCES_NAV: ResourceLink[] = [
   },
   {
     label: "Blog",
-    description: "Product updates and insights.",
-    comingSoon: true,
+    description: "Checkout, COD and conversion guides.",
+    href: "/blog",
+    proxied: true,
     Icon: BookOpen,
   },
 ];
