@@ -24,10 +24,9 @@ export const MAIN_NAV: NavLink[] = [
  * The Resources dropdown, rendered between Pricing and Contact on desktop and as
  * a labelled group in the mobile menu. Same array drives both.
  *
- * Blog has no `href`: there is no RabbitPay blog today (`rabbitpay.ai/blog`
- * returns 404 and `blog.rabbitpay.ai` does not resolve), so it renders as a
- * disabled "Coming soon" row rather than pointing at a URL that does not exist.
- * Give it an `href` and drop `comingSoon` once a real destination ships.
+ * Blog, like Docs, is a Mintlify deployment served from this origin: the
+ * `/blog` rewrite in `next.config.ts` proxies it, so it is `proxied` for the
+ * same reason Docs is.
  */
 export const RESOURCES_NAV: ResourceLink[] = [
   {
@@ -53,8 +52,9 @@ export const RESOURCES_NAV: ResourceLink[] = [
   },
   {
     label: "Blog",
-    description: "Product updates and insights.",
-    comingSoon: true,
+    description: "Checkout, COD and conversion guides.",
+    href: "/blog",
+    proxied: true,
     Icon: BookOpen,
   },
 ];
@@ -88,7 +88,7 @@ export const RESOURCES_MENU: NavMenuItem = {
 /**
  * The primary navbar, in render order:
  *
- *   Features ▾ | Pricing | Calculator | Resources ▾ | Partner With Us | Contact
+ *   Features ▾ | Pricing | Calculator | Resources ▾ | Contact | Partner With Us
  *
  * Order lives here rather than in the Header so there is one place to change it,
  * and the desktop nav and the mobile menu iterate this same array. `kind`
@@ -102,8 +102,14 @@ export const PRIMARY_NAV: PrimaryNavItem[] = [
   { kind: "link", label: "Pricing", href: "/pricing" },
   { kind: "link", label: "Calculator", href: "/calculator" },
   RESOURCES_MENU,
-  { kind: "link", label: "Partner With Us", shortLabel: "Partners", href: "/partners" },
   { kind: "link", label: "Contact", href: "/contact" },
+  {
+    kind: "link",
+    label: "Partner With Us",
+    shortLabel: "Partners",
+    href: "https://dashboard.rabbitpay.ai/rabbit-referral/",
+    external: true,
+  },
 ];
 
 /**
@@ -152,7 +158,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Company",
     links: [
       { label: "About RabbitPay", href: "/what-is-rabbitpay" },
-      { label: "Partner With Us", href: "/partners" },
+      {
+        label: "Partner With Us",
+        href: "https://dashboard.rabbitpay.ai/rabbit-referral/",
+        external: true,
+      },
       { label: "Careers", href: `mailto:${SUPPORT_EMAIL}?subject=Careers`, external: true },
       { label: "Press", href: `mailto:${SUPPORT_EMAIL}?subject=Press`, external: true },
     ],
@@ -160,7 +170,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: `mailto:${SUPPORT_EMAIL}?subject=Privacy`, external: true },
+      { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: `mailto:${SUPPORT_EMAIL}?subject=Terms`, external: true },
       { label: "Security", href: `mailto:${SUPPORT_EMAIL}?subject=Security`, external: true },
     ],

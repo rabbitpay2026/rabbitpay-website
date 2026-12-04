@@ -12,7 +12,7 @@ import { SITE_URL } from "@/data/site";
  *
  * The registry holds only real, public, indexable routes: no API routes, no
  * dynamic segments, no `mailto:`/external links from the footer, and no `/blog`
- * (which does not exist yet and renders as "Coming soon" in the nav).
+ * pages (the proxied blog ships its own `/blog/sitemap.xml`, listed in robots.txt).
  *
  * Intentionally URL-only:
  *  - `lastModified` would have to be the build timestamp, which would claim

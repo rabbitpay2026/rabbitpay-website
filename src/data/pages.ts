@@ -13,10 +13,9 @@
  *
  * Only routes that exist and are meant to be indexed belong here. Deliberately
  * excluded: `/api/leads` (a POST endpoint), the 404 page, the `mailto:` links in
- * the footer, and `/blog`, which does not exist and renders in the nav as a
- * disabled "Coming soon" item.
+ * the footer.
  *
- * `/documentation` is excluded too, for a different reason. It is served from
+ * `/documentation` and `/blog` are excluded too, for a different reason. It is served from
  * this domain rather than linked away — `app/documentation` proxies the
  * Mintlify deployment — but the pages under it are authored and published
  * elsewhere, so this registry does not know their titles, descriptions or even
@@ -24,7 +23,9 @@
  * sitemap and give every page beneath it a `<title>` from this app instead of
  * its own. The documentation ships its own sitemap at
  * `/documentation/sitemap.xml`, which is proxied and address-translated like
- * everything else under that path, and llms.txt points crawlers at it.
+ * everything else under that path, and llms.txt points crawlers at it. The
+ * blog is the same kind of deployment (proxied by the `/blog` rewrite in
+ * `next.config.ts`) and ships `/blog/sitemap.xml`, which `app/robots.ts` lists.
  */
 
 export type PublicPage = {
@@ -134,12 +135,12 @@ export const PUBLIC_PAGES = [
   {
     path: "/pricing",
     name: "Pricing",
-    title: "Pricing",
+    title: "Shopify Checkout Pricing",
     description:
-      "1% on successful prepaid orders and 0.3% on successful COD orders. No setup fee, unlimited monthly volume, and an enterprise plan for 50k+ orders a month.",
-    ogTitle: "RabbitPay Pricing - 1% prepaid, 0.3% COD, zero setup fee",
+      "Talk to RabbitPay about pricing for your Shopify store. Compare your checkout costs, see how One-Click Checkout works, and get pricing for your requirements.",
+    ogTitle: "RabbitPay Pricing for Shopify Stores - talk to the team",
     summary:
-      "The Growth and Enterprise plans side by side: transaction rates, setup fee, COD verification, support level, SLA, monthly volume, MDR discounts and dedicated CSM.",
+      "How to get RabbitPay pricing for a Shopify store: the separate costs to compare (Shopify subscription, Shopify transaction fees, gateway fees, RabbitPay), One-Click Checkout, what the team covers, the enquiry form and FAQs. No price table and no savings claim.",
   },
   {
     path: "/support",
@@ -160,16 +161,6 @@ export const PUBLIC_PAGES = [
     ogTitle: "Contact RabbitPay",
     summary:
       "Every way to reach RabbitPay — phone, WhatsApp, email, support hours, and a short form that takes an email address and mobile number for a callback.",
-  },
-  {
-    path: "/partners",
-    name: "Partner With Us",
-    title: "Partner With Us",
-    description:
-      "Partner with RabbitPay to bring 1-click checkout to Indian D2C brands. For agencies, technology partners and affiliates — apply in a couple of minutes.",
-    ogTitle: "Partner With RabbitPay",
-    summary:
-      "The RabbitPay partner program: who it is for (agencies, technology partners and affiliates), what partners get, what the team looks for, how an application is reviewed, and the application form itself.",
   },
   {
     path: "/faq",
@@ -240,6 +231,16 @@ export const PUBLIC_PAGES = [
     ogTitle: "Revenue Calculator for D2C brands | RabbitPay",
     summary:
       "Estimated orders, monthly revenue and annual revenue from monthly sessions, conversion rate and average order value, with an optional growth rate shown next to the current estimate.",
+  },
+  {
+    path: "/privacy",
+    name: "Privacy Policy",
+    title: "Privacy Policy",
+    description:
+      "How RabbitPay collects, uses, shares and protects personal information from website visitors, merchants, partners and shoppers, and how to contact us about it.",
+    ogTitle: "RabbitPay Privacy Policy",
+    summary:
+      "What personal information RabbitPay collects from website visitors, merchant enquiries, partner applications and shoppers at checkout, how it is used and shared, retention, security, individual rights and contact details.",
   },
 ] as const satisfies readonly PublicPage[];
 

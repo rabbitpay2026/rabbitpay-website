@@ -34,6 +34,23 @@ const DOCS_UPSTREAM = (
   process.env.DOCS_UPSTREAM_URL ?? "https://docs.rabbitpay.ai"
 ).replace(/\/+$/, "");
 
+/**
+ * Where the blog is served from: a second Mintlify deployment, published from
+ * the `rabbitpay2026/rabbitpay-blogs` repository.
+ *
+ * Unlike the documentation, that deployment is configured with the base path
+ * `/blog` in Mintlify, so it already emits every link, asset and API request
+ * under `/blog/...` (its assets load from `/blog/_mintlify/...`, which keeps
+ * them apart from the documentation's root `/_mintlify/` rewrite below). A plain
+ * rewrite of the path is therefore enough; no address translation is needed.
+ *
+ * The value is the deployment's origin only. The `/blog` prefix is added in the
+ * rewrites because it is part of the path on both sides.
+ */
+const BLOG_UPSTREAM = (
+  process.env.BLOG_UPSTREAM_URL ?? "https://rabbitpay-aa931d6f.mintlify.site"
+).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
@@ -57,7 +74,14 @@ const nextConfig: NextConfig = {
    * page rather than a 404. Exact match only: nothing lived under `/product/`.
    */
   async redirects() {
-    return [{ source: "/product", destination: "/features", permanent: true }];
+    return [
+      { source: "/product", destination: "/features", permanent: true },
+      {
+        source: "/partners",
+        destination: "https://dashboard.rabbitpay.ai/rabbit-referral/",
+        permanent: true,
+      },
+    ];
   },
 
   /**
@@ -97,6 +121,10 @@ const nextConfig: NextConfig = {
           source: "/_mintlify/:path*",
           destination: `${DOCS_UPSTREAM}/_mintlify/:path*`,
         },
+        // The blog (see BLOG_UPSTREAM). The bare path needs its own entry:
+        // `/blog/:path*` does not match `/blog`.
+        { source: "/blog", destination: `${BLOG_UPSTREAM}/blog` },
+        { source: "/blog/:path*", destination: `${BLOG_UPSTREAM}/blog/:path*` },
       ],
       afterFiles: [],
       fallback: [],
