@@ -2,7 +2,7 @@ import { SITE_NAME } from "@/data/site";
 
 export const PRIVACY_EFFECTIVE_DATE = "7 October 2026";
 
-export const PRIVACY_OPERATOR = "Notifik Technologies LLP";
+export const PRIVACY_OPERATOR = "RabbitPay Commerce Solution LLP";
 
 export type PrivacyBlock = { kind: "paragraph"; text: string } | { kind: "list"; items: string[] };
 
