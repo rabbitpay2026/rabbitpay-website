@@ -51,7 +51,7 @@ export function WhatIsRabbitPay() {
               keeps its existing payment gateway and settlement process, and RabbitPay sits in front
               of those at the checkout step. RabbitPay is built on{" "}
               <span className="font-medium text-ink dark:text-white">COD King</span>&rsquo;s checkout
-              and COD optimisation infrastructure, from Notifik Technologies.
+              and COD optimisation infrastructure, from RabbitPay Commerce Solution LLP.
             </p>
           </BlurFade>
 
@@ -181,7 +181,7 @@ export function WhatIsRabbitPay() {
       <Section
         eyebrow="The infrastructure behind it"
         heading="Built on COD King."
-        lead="RabbitPay is a custom checkout platform powered by COD King, the COD verification and RTO product from Notifik Technologies."
+        lead="RabbitPay is a custom checkout platform powered by COD King, the COD verification and RTO product from RabbitPay Commerce Solution LLP."
       >
         <p className="text-[15px] leading-relaxed text-muted-foreground">
           COD King is an established Shopify app for cash-on-delivery verification and
